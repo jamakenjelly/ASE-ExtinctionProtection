@@ -1,0 +1,42 @@
+// ExtinctionProtection - reference copy of config.json with comments.
+//
+// The plugin reads config.json, NOT this file. This exists only to explain
+// the settings. Keep the two in step by hand.
+{
+    "ExtinctionProtection": {
+        // Master switch. False = the plugin does nothing at all.
+        "Enabled": true,
+
+        // Dinos allowed to damage Extinction event structures anyway.
+        //
+        // With this empty, NO tamed dino can damage an Orbital Supply Drop,
+        // an Element Wall (the purple crystals players harvest) or an
+        // Element Node - at any point, during or after the defence.
+        //
+        // List your gatherers here so harvesting still works. Full Blueprint
+        // paths, matched by resolved class and IsA, so variants are covered.
+        //
+        // Note the Mantis lives under ScorchedEarth, not PrimalEarth. A path
+        // that does not exist on the current map logs one warning and is
+        // ignored, which is expected on maps without that creature.
+        //
+        // Other gatherers worth adding if your players use them:
+        //   Blueprint'/Game/PrimalEarth/Dinos/Doedicurus/Doed_Character_BP.Doed_Character_BP'
+        //   Blueprint'/Game/Genesis/Dinos/MarshToad/Cherufe_Character_BP.Cherufe_Character_BP'   (Magmasaur)
+        "AllowedDinoClasses": [
+            "Blueprint'/Game/ScorchedEarth/Dinos/Mantis/Mantis_Character_BP.Mantis_Character_BP'",
+            "Blueprint'/Game/PrimalEarth/Dinos/Ankylo/Ankylo_Character_BP.Ankylo_Character_BP'"
+        ]
+    },
+
+    // Logs every block and every exclusion, with the structure and causer.
+    // Useful when adding a dino to the list and confirming it takes effect.
+    "DebugLogging": false
+}
+
+// Reload after editing, no restart needed:
+//     extinctionprotection.reload
+//
+// Protection covers everything under
+//     /Game/Extinction/CoreBlueprints/HordeCrates/
+// which is OSD crates, Element Walls and Element Nodes alike.

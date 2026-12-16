@@ -1,0 +1,6 @@
+{
+  "FullName": "ExtinctionProtection",
+  "Description": "Prevents tamed dinos from damaging Extinction Orbital Supply Drop (OSD) crates/shields and Element Veins.",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}
